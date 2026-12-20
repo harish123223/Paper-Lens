@@ -76,3 +76,12 @@
 .stagger-4 { animation-delay: 0.4s; opacity: 0; }
 .stagger-5 { animation-delay: 0.5s; opacity: 0; }
 .stagger-6 { animation-delay: 0.6s; opacity: 0; }
+@font-face {font-family:'DM Sans';font-weight:100 900;font-display:swap;src:url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2')}
+@font-face {font-family:'Space Grotesk';font-weight:300 700;font-display:swap;src:url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2')}
+.font-700 {font-weight:700}
+.font-600 {font-weight:600}
+.font-500 {font-weight:500}
+.text-white\/40, .text-white\/30, .text-white\/25, .text-white\/20 {color:#a4aac9}
+p,summary,td {overflow-wrap:anywhere}
+button:focus-visible,summary:focus-visible {outline:2px solid #fb923c;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.animate-fade-up {animation:none;opacity:1}}

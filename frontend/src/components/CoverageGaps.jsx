@@ -1,12 +1,13 @@
 import { AlertTriangle, CheckCircle2, XCircle } from 'lucide-react'
 
-export default function CoverageGaps({ gaps }) {
+export default function CoverageGaps({ gaps, checked }) {
+  if (!checked) return <p className="glass-card p-8 text-white/80">Use Edit inputs to enter your syllabus topics and check coverage.</p>
   if (gaps.length === 0) {
     return (
       <div className="glass-card p-10 text-center">
         <CheckCircle2 size={40} className="text-green-400 mx-auto mb-4" />
         <h3 className="font-display font-600 text-white text-lg">No Coverage Gaps Found</h3>
-        <p className="text-white/40 text-sm mt-2">All syllabus topics appear to be covered in your past papers.</p>
+        <p className="text-white/40 text-sm mt-2">Every supplied term matched at least one question.</p>
       </div>
     )
   }
@@ -19,7 +20,7 @@ export default function CoverageGaps({ gaps }) {
           <div>
             <h3 className="font-display font-600 text-white">Coverage Gaps Identified</h3>
             <p className="text-white/50 text-sm mt-1">
-              These {gaps.length} topics were not found or were underrepresented in your past papers. Consider reviewing them separately.
+              These {gaps.length} topics had no text matches. Check for alternative wording before deciding what to review.
             </p>
           </div>
         </div>
@@ -36,7 +37,7 @@ export default function CoverageGaps({ gaps }) {
             </div>
             <div>
               <p className="text-sm text-white/85 font-medium">{gap}</p>
-              <p className="text-xs text-yellow-400/60 font-mono mt-0.5">Not covered in papers</p>
+              <p className="text-xs text-yellow-400/60 font-mono mt-0.5">No match in detected questions</p>
             </div>
           </div>
         ))}
@@ -45,7 +46,7 @@ export default function CoverageGaps({ gaps }) {
       <div className="glass-card p-5 border border-orange-400/10">
         <h4 className="font-display font-500 text-white/70 text-sm mb-3">💡 Study Tip</h4>
         <p className="text-white/50 text-sm leading-relaxed">
-          Coverage gaps represent topics likely to appear in upcoming exams precisely <em>because</em> they haven't been tested recently. Allocate additional study time to these areas.
+          Check the full syllabus before planning your revision. A missing keyword does not predict future exam questions.
         </p>
       </div>
     </div>

@@ -36,7 +36,7 @@ export default function StudyPlanner({ plan }) {
       <div className="glass-card overflow-hidden">
         <div className="px-6 py-5 border-b border-white/5">
           <h3 className="font-display font-600 text-white">Daily Study Schedule</h3>
-          <p className="text-white/40 text-xs font-mono mt-0.5">Optimized for high-frequency topics first</p>
+          <p className="text-white/40 text-xs font-mono mt-0.5">Suggested revision blocks · highest-ranked topics first</p>
         </div>
         <div className="divide-y divide-white/[0.04]">
           {plan.map((day, i) => (
@@ -51,7 +51,7 @@ export default function StudyPlanner({ plan }) {
 
               {/* Topic */}
               <div className="flex-1 min-w-0">
-                <p className="text-sm text-white/90 font-medium truncate">{day.topic}</p>
+                <p className="text-sm text-white/90 font-medium">{day.topic}</p>
                 <div className="flex items-center gap-3 mt-1">
                   <div className="flex items-center gap-1 text-white/40 text-xs">
                     <Clock size={11} />

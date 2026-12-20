@@ -10,7 +10,7 @@ export default function CommonInsights({ commonTopics, commonQuestions }) {
         <CheckCircle2 size={40} className="text-white/20 mx-auto mb-4" />
         <h3 className="font-display font-600 text-white text-lg">No Cross-Paper Patterns Found</h3>
         <p className="text-white/40 text-sm mt-2 max-w-sm mx-auto">
-          Upload 2 or more past papers to see which topics and question types repeat across them.
+          Upload 2 or more past papers to see which topics and questions repeat across them.
         </p>
       </div>
     )
@@ -85,9 +85,9 @@ export default function CommonInsights({ commonTopics, commonQuestions }) {
               <Repeat2 size={15} className="text-blue-400" />
             </div>
             <div>
-              <h3 className="font-display font-600 text-white">Recurring Question Patterns</h3>
+              <h3 className="font-display font-600 text-white">Repeated Questions</h3>
               <p className="text-white/40 text-xs font-mono mt-0.5">
-                {commonQuestions.length} question type{commonQuestions.length !== 1 ? 's' : ''} that repeat across papers — very likely to appear again
+                {commonQuestions.length} question{commonQuestions.length !== 1 ? 's' : ''} repeated across papers after word normalization
               </p>
             </div>
           </div>
@@ -132,8 +132,7 @@ export default function CommonInsights({ commonTopics, commonQuestions }) {
       <div className="glass-card p-5 border border-orange-400/10">
         <h4 className="font-display font-500 text-white/70 text-sm mb-2">💡 Exam Strategy Tip</h4>
         <p className="text-white/50 text-sm leading-relaxed">
-          Topics and question types that repeat across multiple papers are the <span className="text-orange-400">highest-probability exam content</span>. 
-          Mastering these recurring patterns gives you the best return on your study time.
+          Use repeats to choose revision topics. Past papers cannot predict the next exam.
         </p>
       </div>
     </div>

@@ -19,7 +19,7 @@ export default function YearwiseTrends({ trends }) {
     <div className="space-y-5">
       <div className="glass-card p-6">
         <h3 className="font-display font-600 text-white mb-1">Year-wise Topic Distribution</h3>
-        <p className="text-white/40 text-xs font-mono mb-6">Most dominant topics per paper/year</p>
+        <p className="text-white/40 text-xs font-mono mb-6">Most frequent topics by year · ties share the top count</p>
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={trends} margin={{ top: 5, right: 20, left: 0, bottom: 20 }}>
             <XAxis
@@ -28,7 +28,7 @@ export default function YearwiseTrends({ trends }) {
               axisLine={false}
               tickLine={false}
             />
-            <YAxis
+            <YAxis allowDecimals={false}
               tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 11, fontFamily: 'JetBrains Mono' }}
               axisLine={false}
               tickLine={false}
@@ -60,7 +60,7 @@ export default function YearwiseTrends({ trends }) {
             <tbody>
               {trends.map((t, i) => (
                 <tr key={i} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors">
-                  <td className="px-6 py-4 font-mono text-sm text-orange-400 font-500">{t.year}</td>
+                  <td className="px-6 py-4 font-mono text-sm text-orange-400 font-500">{t.year}<p className="text-xs text-white/60 mt-1">{t.names.join(", ")}</p></td>
                   <td className="px-6 py-4 text-sm text-white/80">{t.top_topic}</td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2">

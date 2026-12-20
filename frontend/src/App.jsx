@@ -1,62 +1,63 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import UploadPage from './components/UploadPage'
 import Dashboard from './components/Dashboard'
 import LoadingScreen from './components/LoadingScreen'
-
-// 3-minute timeout for large PDF analysis
-const TIMEOUT_MS = 3 * 60 * 1000
+import { analyze } from './analyze'
 
 export default function App() {
-  const [view, setView]       = useState('upload')
   const [results, setResults] = useState(null)
-  const [error, setError]     = useState(null)
+  const [error, setError] = useState('')
+  const [progress, setProgress] = useState('')
+  const [reset, setReset] = useState(0)
+  const active = useRef(null)
 
-  const handleAnalyze = async (files, syllabus) => {
-    setView('loading')
-    setError(null)
+  function cancel(message) {
+    active.current?.abort()
+    active.current = null
+    setProgress('')
+    setError(message)
+  }
 
-    const formData = new FormData()
-    files.forEach(file => formData.append('pdfs', file))
-    formData.append('syllabus', syllabus)
-
+  async function handleAnalyze(files, syllabus, text, forceOCR) {
+    if (active.current) return
     const controller = new AbortController()
-    const timeoutId  = setTimeout(() => controller.abort(), TIMEOUT_MS)
-
+    active.current = controller
+    setError('')
+    setProgress('Preparing your papers…')
+    const update = msg => { if (!controller.signal.aborted) setProgress(msg) }
+    const timer = setTimeout(() => {
+      if (active.current === controller) cancel('Analysis took over 5 minutes. Try fewer pages or paste the text.')
+    }, 300000)
     try {
-      const res = await fetch('https://paper-lens-mjgh.onrender.com/upload', {
-        method: 'POST',
-        body: formData,
-        signal: controller.signal,
-      })
-
-      clearTimeout(timeoutId)
-
-      if (!res.ok) {
-        const err = await res.json()
-        throw new Error(err.error || 'Analysis failed')
-      }
-
-      const data = await res.json()
-      setResults(data)
-      setView('results')
+      const papers = files.length
+        ? await (await import('./readPapers')).readPapers(files, update, controller.signal, forceOCR)
+        : [{name:'Pasted paper', pages:[text]}]
+      controller.signal.throwIfAborted()
+      setResults(analyze(papers, syllabus))
     } catch (err) {
-      clearTimeout(timeoutId)
-      if (err.name === 'AbortError') {
-        setError('Request timed out after 3 minutes. Try uploading fewer or smaller PDFs.')
-      } else {
-        setError(err.message)
+      if (!controller.signal.aborted) setError(err.message || 'Could not read the paper. Try pasting the questions.')
+    } finally {
+      clearTimeout(timer)
+      if (active.current === controller) {
+        active.current = null
+        setProgress('')
+        window.scrollTo(0,0)
       }
-      setView('upload')
     }
   }
 
-  const handleReset = () => { setView('upload'); setResults(null); setError(null) }
+  function back(clear) {
+    if (clear) setReset(r => r+1)
+    setResults(null)
+    setError('')
+    window.scrollTo(0,0)
+  }
 
-  return (
-    <div className="min-h-screen">
-      {view === 'upload'  && <UploadPage onAnalyze={handleAnalyze} error={error} />}
-      {view === 'loading' && <LoadingScreen />}
-      {view === 'results' && results && <Dashboard data={results} onReset={handleReset} />}
+  return <>
+    <div hidden={!!progress || !!results}>
+      <UploadPage key={reset} onAnalyze={handleAnalyze} error={error} clearError={() => setError('')} />
     </div>
-  )
+    {progress && <LoadingScreen progress={progress} onCancel={() => cancel('Analysis cancelled. You can edit your selection and retry.')} />}
+    {results && <Dashboard data={results} onReset={() => back(true)} onEdit={() => back(false)} />}
+  </>
 }

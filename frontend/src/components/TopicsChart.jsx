@@ -22,7 +22,7 @@ export default function TopicsChart({ topics }) {
   return (
     <ResponsiveContainer width="100%" height={280}>
       <BarChart data={sorted} layout="vertical" margin={{ left: 0, right: 20, top: 0, bottom: 0 }}>
-        <XAxis type="number" tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 11, fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} />
+        <XAxis allowDecimals={false} type="number" tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 11, fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} />
         <YAxis
           type="category"
           dataKey="name"

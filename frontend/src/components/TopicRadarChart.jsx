@@ -17,21 +17,22 @@ const CustomTooltip = ({ active, payload }) => {
   return null
 }
 
-export default function TopicRadarChart({ topics }) {
+export default function TopicRadarChart({ topics, paperCount }) {
   const top8 = [...topics].sort((a, b) => b.score - a.score).slice(0, 8)
 
   const data = top8.map(t => ({
     topic: t.name.length > 14 ? t.name.slice(0, 14) + '…' : t.name,
     score: t.score,
-    frequency: Math.min(t.frequency * 10, 100),
+    frequency: t.frequency,
+    reach: Math.round(t.papers_found.length / paperCount * 100),
   }))
 
   return (
     <div className="space-y-5">
       <div className="glass-card p-5">
-        <h3 className="font-display font-600 text-white mb-1">Topic Radar — Score vs Frequency</h3>
+        <h3 className="font-display font-600 text-white mb-1">Topic Radar — Score vs Paper Coverage</h3>
         <p className="text-white/40 text-xs font-mono mb-6">
-          Top 8 topics plotted on two axes · larger area = higher combined importance
+          Up to eight topics · share of papers with at least one matching question
         </p>
         <ResponsiveContainer width="100%" height={380}>
           <RadarChart data={data} margin={{ top: 10, right: 30, bottom: 10, left: 30 }}>
@@ -47,15 +48,15 @@ export default function TopicRadarChart({ topics }) {
               tickCount={4}
             />
             <Radar
-              name="AI Score"
+              name="Priority score"
               dataKey="score"
               stroke="rgba(249,115,22,0.9)"
               fill="rgba(249,115,22,0.18)"
               strokeWidth={2}
             />
             <Radar
-              name="Frequency (×10)"
-              dataKey="frequency"
+              name="Papers (%)"
+              dataKey="reach"
               stroke="rgba(96,165,250,0.9)"
               fill="rgba(96,165,250,0.12)"
               strokeWidth={2}

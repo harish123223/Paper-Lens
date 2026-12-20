@@ -2,3 +2,10 @@
 .venv/
 __pycache__/
 node_modules/
+
+dist/
+portable/
+*.pyc
+
+.env.local
+.env.*.local

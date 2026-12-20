@@ -6,7 +6,7 @@ function groupByTopic(questions) {
     if (!acc[q.topic]) acc[q.topic] = []
     acc[q.topic].push(q.question)
     return acc
-  }, {})
+  }, Object.create(null))
 }
 
 export default function PracticeQuestions({ questions }) {
@@ -20,7 +20,7 @@ export default function PracticeQuestions({ questions }) {
         <HelpCircle size={16} className="text-orange-400 shrink-0" />
         <div>
           <p className="text-sm text-white/80 font-medium">{questions.length} Practice Questions</p>
-          <p className="text-xs text-white/40 font-mono">Grouped by topic · click to expand</p>
+          <p className="text-xs text-white/40 font-mono">Distinct questions from your papers · grouped by highest-ranked match</p>
         </div>
       </div>
 

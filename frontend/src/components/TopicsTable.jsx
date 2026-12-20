@@ -33,8 +33,9 @@ export default function TopicsTable({ topics }) {
   }
 
   const sorted = [...topics].sort((a, b) => {
-    const va = a[sortField]
-    const vb = b[sortField]
+    const weights = {High:3, Medium:2, Low:1}
+    const va = sortField === 'importance' ? weights[a.importance] : a[sortField]
+    const vb = sortField === 'importance' ? weights[b.importance] : b[sortField]
     if (typeof va === 'string') {
       return sortDir === 'desc' ? vb.localeCompare(va) : va.localeCompare(vb)
     }
@@ -51,7 +52,7 @@ export default function TopicsTable({ topics }) {
     <div className="glass-card overflow-hidden">
       <div className="px-6 py-5 border-b border-white/5">
         <h3 className="font-display font-600 text-white">All Topics Ranked</h3>
-        <p className="text-white/40 text-xs font-mono mt-0.5">{topics.length} topics identified · click headers to sort</p>
+        <p className="text-white/40 text-xs font-mono mt-0.5">{topics.length} topics identified · click a topic to verify its questions or a heading to sort</p>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full">
@@ -85,7 +86,13 @@ export default function TopicsTable({ topics }) {
               >
                 <td className="px-6 py-4 font-mono text-xs text-white/20">{String(i + 1).padStart(2, '0')}</td>
                 <td className="px-4 py-4">
-                  <span className="text-sm text-white/85 font-medium">{topic.name}</span>
+                  <details className="min-w-[180px] max-w-2xl">
+                    <summary className="text-sm text-white/90 font-medium cursor-pointer hover:text-orange-400">{topic.name}</summary>
+                    {topic.hits.map((h,i)=><div key={i} className="mt-3 border-l-2 border-orange-400/40 pl-3 text-sm">
+                      <p className="text-orange-300 text-xs">{h.paper} · p. {h.page}</p>
+                      <p className="text-white/80 mt-1">{h.question}</p>
+                    </div>)}
+                  </details>
                 </td>
                 <td className="px-4 py-4">
                   <div className="flex items-center gap-2">
